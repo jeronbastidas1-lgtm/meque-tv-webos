@@ -1,0 +1,11 @@
+{
+  "id": "com.mequetv.app",
+  "version": "1.0.0",
+  "vendor": "MEQUE TV",
+  "type": "web",
+  "main": "index.html",
+  "title": "MEQUE TV",
+  "icon": "assets/logo.png",
+  "largeIcon": "assets/logo-large.png",
+  "uiRevision": 2
+}

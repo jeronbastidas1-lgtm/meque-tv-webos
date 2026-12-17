@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEQUE TV</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="tv-header">
+    <div class="brand-box">
+      <img src="assets/logo.png" alt="Logo MEQUE TV" class="brand-logo">
+      <h1 class="brand-title">MEQUE TV</h1>
+    </div>
+
+    <nav id="category-bar" aria-label="Categorías de canales"></nav>
+
+    <div class="header-actions">
+      <button type="button" id="btn-prev-ch" class="focusable action-btn" aria-label="Canal anterior">
+        ◀ CH-
+      </button>
+      <button type="button" id="btn-next-ch" class="focusable action-btn" aria-label="Siguiente canal">
+        CH+ ▶
+      </button>
+      <button type="button" id="btn-fullscreen" class="focusable action-btn" aria-label="Pantalla completa">
+        ⛶ TV
+      </button>
+    </div>
+  </header>
+
+  <main class="tv-layout">
+    <section class="player-section" aria-label="Reproductor de televisión">
+      <div class="video-wrapper">
+        <video
+          id="tv-video"
+          controls
+          autoplay
+          playsinline
+          preload="auto"
+        ></video>
+      </div>
+
+      <div class="now-playing-bar">
+        <div class="now-playing-info">
+          <span id="now-playing-number">CH 01</span>
+          <h2 id="now-playing-title">Cargando canal...</h2>
+          <p id="now-playing-desc">Selecciona un canal o usa las flechas del control remoto.</p>
+        </div>
+        <div class="remote-hint">
+          <span>Flechas / OK: Navegar</span>
+          <span>CH+ / CH- o +/-: Cambiar canal</span>
+          <span>F: Pantalla completa</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="channels-section" aria-label="Lista de canales">
+      <h2 class="channels-heading">Canales disponibles</h2>
+      <div id="channel-list" role="list"></div>
+    </aside>
+  </main>
+
+  <!-- Soporte para transmisiones HLS (.m3u8) en navegadores que no lo reproducen de forma nativa -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script src="js/channels.js"></script>
+  <script src="js/remote.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("btn-prev-ch")?.addEventListener("click", () => {
+        window.MequePlayer?.prevChannel();
+      });
+
+      document.getElementById("btn-next-ch")?.addEventListener("click", () => {
+        window.MequePlayer?.nextChannel();
+      });
+
+      document.getElementById("btn-fullscreen")?.addEventListener("click", () => {
+        window.MequeRemote?.toggleFullscreen();
+      });
+    });
+  </script>
+</body>
+</html>
